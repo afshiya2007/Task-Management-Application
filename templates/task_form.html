@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if task else 'Add' }} task · TaskFlow{% endblock %}
+{% block content %}
+<section class="form-card">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to tasks</a>
+  <p class="eyebrow">{{ 'UPDATE TASK DETAILS' if task else 'MAKE A PLAN' }}</p>
+  <h1>{{ 'Edit task' if task else 'Create a task' }}</h1>
+  <form method="post" class="form-stack">
+    <label>Task title<input type="text" name="title" value="{{ task.title if task else '' }}" required maxlength="150" placeholder="e.g. Finish project report"></label>
+    <label>Description<textarea name="description" rows="4" placeholder="Add a few details (optional)">{{ task.description if task else '' }}</textarea></label>
+    <div class="two-columns">
+      <label>Due date<input type="date" name="due_date" value="{{ task.due_date if task and task.due_date else '' }}"></label>
+      <label>Priority<select name="priority">
+        {% for option in ['Low', 'Medium', 'High'] %}
+        <option value="{{ option }}" {% if task and task.priority == option %}selected{% elif not task and option == 'Medium' %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select></label>
+    </div>
+    {% if task %}
+    <label>Status<select name="status">
+      {% for option in ['Pending', 'In Progress', 'Completed'] %}
+      <option value="{{ option }}" {% if task.status == option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select></label>
+    {% endif %}
+    <button class="btn primary full" type="submit">{{ 'Save changes' if task else 'Create task' }}</button>
+  </form>
+</section>
+{% endblock %}

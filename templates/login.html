@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Log in · TaskFlow{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <p class="eyebrow">WELCOME BACK</p>
+  <h1>Log in to TaskFlow</h1>
+  <p class="muted">Keep your tasks organized and moving forward.</p>
+  <form method="post" class="form-stack">
+    <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn primary full" type="submit">Log in</button>
+  </form>
+  <p class="form-note">Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+</section>
+{% endblock %}
